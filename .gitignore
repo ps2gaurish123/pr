@@ -1,0 +1,34 @@
+# Node modules
+node_modules/
+dist/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Project specific
+comfy_app/backend/uploads/*
+!comfy_app/backend/uploads/.gitkeep
+comfy_app/backend/outputs/*
+!comfy_app/backend/outputs/.gitkeep
+
+# Ignore images and other large files in root
+*.png
+*.jpg
+*.jpeg
+*.gif

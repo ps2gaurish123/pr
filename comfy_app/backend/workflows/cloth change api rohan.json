@@ -1,0 +1,323 @@
+{
+  "76": {
+    "inputs": {
+      "image": "2nd.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "94": {
+    "inputs": {
+      "filename_prefix": "Flux2_Klein_9b_kv",
+      "images": [
+        "124",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "122": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "123": {
+    "inputs": {
+      "noise": [
+        "125",
+        0
+      ],
+      "guider": [
+        "138",
+        0
+      ],
+      "sampler": [
+        "122",
+        0
+      ],
+      "sigmas": [
+        "137",
+        0
+      ],
+      "latent_image": [
+        "129",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "124": {
+    "inputs": {
+      "samples": [
+        "123",
+        0
+      ],
+      "vae": [
+        "127",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "125": {
+    "inputs": {
+      "noise_seed": 919462028644069
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "126": {
+    "inputs": {
+      "unet_name": "flux-2-klein-9b-kv.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "127": {
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "128": {
+    "inputs": {
+      "image": [
+        "130",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size"
+    }
+  },
+  "129": {
+    "inputs": {
+      "pixels": [
+        "130",
+        0
+      ],
+      "vae": [
+        "127",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode"
+    }
+  },
+  "130": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "megapixels": 1,
+      "resolution_steps": 1,
+      "image": [
+        "76",
+        0
+      ]
+    },
+    "class_type": "ImageScaleToTotalPixels",
+    "_meta": {
+      "title": "ImageScaleToTotalPixels"
+    }
+  },
+  "133": {
+    "inputs": {
+      "clip_name": "qwen_3_8b_fp8mixed.safetensors",
+      "type": "flux2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "135": {
+    "inputs": {
+      "text": "[BASE INSTRUCTION]\nUse the model photo as the base image. Perform a precise clothing replacement only.\n\n[GARMENT CHANGE]\nReplace only the existing outfit with a plain light blue kurta.\n\nThe kurta must be:\n- Full arm length (wrists fully covered)\n- Straight cut, clean silhouette\n- Standard band collar (kurta collar)\n- No patterns, no embroidery, no texture exaggeration\n- No layering or inner garments visible\n- Minimal realistic construction only (very subtle seams allowed)\n- Soft natural cotton or linen look with realistic folds\n\n[BACKGROUND CHANGE]\nReplace the background with a clean solid white background.\nKeep subject lighting consistent with original image (do not relight the face or body).\n\n[STRICT NO-ADDITIONS]\nDo NOT add:\n- Patterns, embroidery, prints\n- Waistcoat, jacket, or fusion styling\n- Accessories (chain, watch, pocket square, pins)\n- Color variation, gradients, or stylization\n- Any redesign or interpretation\n\n[IDENTITY LOCK - CRITICAL]\nPreserve the person exactly:\n- Face identical (no smoothing, no reshaping)\n- Skin tone and texture unchanged\n- Hair, beard, expression unchanged\n- Body proportions unchanged\n- Hands and pose unchanged\n\n[CAMERA & COMPOSITION LOCK]\n- Keep same framing and perspective\n- Keep same camera angle\n- Do not crop or zoom\n\n[REALISM CONTROL]\n- Kurta must fit naturally on the body\n- Add only realistic fabric folds and tension\n- Sleeves must reach wrists properly\n- Ensure clean garment edges and alignment\n- No distortions, no floating cloth\n\n[NEGATIVE CONSTRAINTS]\nDo not:\n- Change identity or face\n- Alter pose or proportions\n- Add artifacts or blur\n- Convert into suit or stylized clothing\n- Shorten sleeves or make 3/4th\n\nhigh detail, photorealistic, identity preservation, exact face retention, no stylization, no redesign, clean garment replacement, natural fabric physics, consistent lighting, no artifacts",
+      "clip": [
+        "133",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)"
+    }
+  },
+  "137": {
+    "inputs": {
+      "steps": 4,
+      "width": [
+        "128",
+        0
+      ],
+      "height": [
+        "128",
+        1
+      ]
+    },
+    "class_type": "Flux2Scheduler",
+    "_meta": {
+      "title": "Flux2Scheduler"
+    }
+  },
+  "138": {
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "139",
+        0
+      ],
+      "positive": [
+        "134:118",
+        0
+      ],
+      "negative": [
+        "134:116",
+        0
+      ]
+    },
+    "class_type": "CFGGuider",
+    "_meta": {
+      "title": "CFGGuider"
+    }
+  },
+  "139": {
+    "inputs": {
+      "model": [
+        "126",
+        0
+      ]
+    },
+    "class_type": "FluxKVCache",
+    "_meta": {
+      "title": "Flux KV Cache"
+    }
+  },
+  "685": {
+    "inputs": {
+      "conditioning": [
+        "135",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "693": {
+    "inputs": {
+      "compare_view": {
+        "beforeImages": [],
+        "afterImages": []
+      }
+    },
+    "class_type": "ImageCompare",
+    "_meta": {
+      "title": "Image Compare"
+    }
+  },
+  "694": {
+    "inputs": {
+      "image_a": [
+        "76",
+        0
+      ],
+      "image_b": [
+        "124",
+        0
+      ]
+    },
+    "class_type": "ImageCompareNode",
+    "_meta": {
+      "title": "Image Compare"
+    }
+  },
+  "696": {
+    "inputs": {
+      "text": "Changed face, identity, hairstyle, beard, expression, skin tone, age, body shape, pose, hands, background, framing, or lighting.\nDo not add tie, waistcoat, bow tie, pocket square, jewelry, embroidery, shiny fashion effects, extra buttons, extra pockets, stripes, checks, logos, text, or decorative stitching.\nDo not make it blue, black, brown, maroon, or glossy satin.\nDo not generate a casual blazer, tuxedo, sherwani, bandhgala, double-breasted suit, oversized shoulders, cropped jacket, or inaccurate lapels.\nNo cartoon look, no beauty filter, no face enhancement, no facial change, no skin smoothing, no distortion.",
+      "clip": [
+        "133",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)"
+    }
+  },
+  "134:116": {
+    "inputs": {
+      "conditioning": [
+        "696",
+        0
+      ],
+      "latent": [
+        "134:117",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "ReferenceLatent"
+    }
+  },
+  "134:117": {
+    "inputs": {
+      "pixels": [
+        "130",
+        0
+      ],
+      "vae": [
+        "127",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode"
+    }
+  },
+  "134:118": {
+    "inputs": {
+      "conditioning": [
+        "135",
+        0
+      ],
+      "latent": [
+        "134:117",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "ReferenceLatent"
+    }
+  }
+}
